@@ -1,0 +1,6 @@
+{
+  "name": "Smart Canteen – Queue Predictor",
+  "description": "Smart college canteen application with online ordering, live queue prediction, digital tokens, chef kitchen dashboard, and real-time pickup notifications.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

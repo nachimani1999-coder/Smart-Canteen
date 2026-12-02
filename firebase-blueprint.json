@@ -1,0 +1,116 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile with role designation",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 150 },
+        "role": { "type": "string", "enum": ["customer", "chef", "admin"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["userId", "name", "email", "role"]
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "Canteen food item in menu",
+      "type": "object",
+      "properties": {
+        "itemId": { "type": "string" },
+        "name": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 500 },
+        "category": { "type": "string", "enum": ["Breakfast", "Meals", "Snacks", "Fast Food", "Beverages", "Desserts"] },
+        "price": { "type": "number" },
+        "imageUrl": { "type": "string" },
+        "isAvailable": { "type": "boolean" },
+        "preparationTime": { "type": "number" },
+        "isVeg": { "type": "boolean" }
+      },
+      "required": ["itemId", "name", "category", "price", "isAvailable", "preparationTime"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Food order placed by a customer for counter pickup",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string" },
+        "tokenNumber": { "type": "string", "maxLength": 10 },
+        "userId": { "type": "string" },
+        "customerName": { "type": "string", "maxLength": 100 },
+        "customerEmail": { "type": "string", "maxLength": 150 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "tax": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["pending", "completed", "failed"] },
+        "transactionReference": { "type": "string" },
+        "paymentMethod": { "type": "string" },
+        "orderStatus": { "type": "string", "enum": ["received", "accepted", "preparing", "ready", "completed", "cancelled"] },
+        "specialInstructions": { "type": "string", "maxLength": 300 },
+        "estimatedWaitMinutes": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "acceptedAt": { "type": "string" },
+        "preparationStartedAt": { "type": "string" },
+        "readyAt": { "type": "string" },
+        "completedAt": { "type": "string" }
+      },
+      "required": ["orderId", "tokenNumber", "userId", "customerName", "items", "totalAmount", "paymentStatus", "orderStatus", "createdAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Payment transaction record",
+      "type": "object",
+      "properties": {
+        "paymentId": { "type": "string" },
+        "orderId": { "type": "string" },
+        "amount": { "type": "number" },
+        "paymentGateway": { "type": "string" },
+        "gatewayReference": { "type": "string" },
+        "status": { "type": "string", "enum": ["success", "failed"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["paymentId", "orderId", "amount", "paymentGateway", "gatewayReference", "status", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notification for order tracking",
+      "type": "object",
+      "properties": {
+        "notificationId": { "type": "string" },
+        "userId": { "type": "string" },
+        "orderId": { "type": "string" },
+        "tokenNumber": { "type": "string" },
+        "title": { "type": "string", "maxLength": 100 },
+        "message": { "type": "string", "maxLength": 300 },
+        "type": { "type": "string" },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["notificationId", "userId", "orderId", "message", "isRead", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profiles with role assignment"
+    },
+    "/menu_items/{itemId}": {
+      "schema": "MenuItem",
+      "description": "Menu catalog items"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Active and past canteen food orders"
+    },
+    "/payments/{paymentId}": {
+      "schema": "Payment",
+      "description": "Verified payments"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "User notifications"
+    }
+  }
+}
